@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CardGrid } from "./components/CardGrid";
 import { ScoreCard } from "./components/ScoreCard";
 
@@ -13,14 +13,42 @@ function shuffle(arr) {
 }
 
 function App() {
-  const [pkmnList, setPkmnList] = useState(() =>
-    shuffle([
-      { id: 4, name: "Charmander" },
-      { id: 56, name: "Mankey" },
-      { id: 12, name: "Butterfree" },
-      { id: 151, name: "Mew" },
-    ])
-  );
+  const [pkmnList, setPkmnList] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    let ignore = false;
+    const fetchPkmn = async () => {
+      try {
+        const response = await fetch(
+          "https://pokeapi.co/api/v2/pokemon?limit=1025&offset=0"
+        );
+
+        if (!response.ok) {
+          throw new Error(`HTTP error ${response.status}`);
+        }
+        const data = await response.json();
+        const shuffled = shuffle(data.results);
+        const twelve = shuffled.slice(0, 12);
+        const cards = twelve.map((t) => ({
+          name: t.name,
+          id: Number(t.url.split("/")[6]),
+        }));
+        if (!ignore) setPkmnList(cards);
+      } catch (err) {
+        if (!ignore) setError(err.message);
+      } finally {
+        if (!ignore) setIsLoading(false);
+      }
+    };
+
+    fetchPkmn();
+
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   const [clickedPkmn, setClickedPkmn] = useState([]);
   const [bestScore, setBestScore] = useState(0);
@@ -40,6 +68,8 @@ function App() {
     }
   };
 
+  if (isLoading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error}</p>;
   return (
     <>
       <CardGrid pList={pkmnList} onCardClick={handleCardClick} />
