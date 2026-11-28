@@ -68,6 +68,11 @@ function App() {
     }
   };
 
+  const handlePlayAgain = () => {
+    setPkmnList(shuffle(pkmnList));
+    setClickedPkmn([]);
+  };
+
   if (isLoading) return <p>Loading...</p>;
   if (error) return <p>Error: {error}</p>;
   return (
@@ -77,7 +82,7 @@ function App() {
       {hasWon && (
         <>
           <p>You Won!</p>
-          <button onClick={() => setClickedPkmn([])}>Play again</button>
+          <button onClick={handlePlayAgain}>Play again</button>
         </>
       )}
     </>
