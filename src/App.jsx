@@ -33,7 +33,7 @@ function App() {
         const twelve = shuffled.slice(0, 12);
         const cards = twelve.map((t) => ({
           name: t.name,
-          id: Number(t.url.split("/")[6]),
+          id: Number(t.url.split("/").at(-2)),
         }));
         if (!ignore) setPkmnList(cards);
       } catch (err) {
