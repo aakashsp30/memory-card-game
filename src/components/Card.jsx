@@ -1,15 +1,17 @@
+import './Card.css'
+
 export function Card({ pkmn, onCardClick }) {
-  const triggerDataSend = () => {
+  const handleClick = () => {
     onCardClick(pkmn.id);
   };
 
   return (
-    <div onClick={triggerDataSend}>
+    <button className='pkmn-card' onClick={handleClick}>
       <img
         src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${pkmn.id}.png`}
-        alt={pkmn.name}
+        alt=""
       />
-      <p>{pkmn.name}</p>
-    </div>
+      <span>{pkmn.name}</span>
+    </button>
   );
 }

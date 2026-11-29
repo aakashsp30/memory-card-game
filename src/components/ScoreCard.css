@@ -1,0 +1,6 @@
+.score-card{
+    background-color: var(--score);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+}

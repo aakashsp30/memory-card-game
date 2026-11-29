@@ -77,8 +77,8 @@ function App() {
   if (error) return <p>Error: {error}</p>;
   return (
     <>
-      <CardGrid pList={pkmnList} onCardClick={handleCardClick} />
       <ScoreCard score={clickedPkmn.length} bestScore={bestScore} />
+      <CardGrid pList={pkmnList} onCardClick={handleCardClick} />
       {hasWon && (
         <>
           <p>You Won!</p>
