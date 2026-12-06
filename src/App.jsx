@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { CardGrid } from "./components/CardGrid";
 import { ScoreCard } from "./components/ScoreCard";
+import "./components/WinBanner.css"
 
 function shuffle(arr) {
   const copyArr = [...arr];
@@ -76,16 +77,18 @@ function App() {
   if (isLoading) return <p>Loading...</p>;
   if (error) return <p>Error: {error}</p>;
   return (
-    <>
+    <div className="app">
       <ScoreCard score={clickedPkmn.length} bestScore={bestScore} />
-      <CardGrid pList={pkmnList} onCardClick={handleCardClick} />
       {hasWon && (
-        <>
+        <div className="win-banner">
           <p>You Won!</p>
-          <button onClick={handlePlayAgain}>Play again</button>
-        </>
+          <button className="play-again" onClick={handlePlayAgain}>
+            Play again
+          </button>
+        </div>
       )}
-    </>
+      <CardGrid pList={pkmnList} onCardClick={handleCardClick} />
+    </div>
   );
 }
 

@@ -10,11 +10,13 @@
   border: 2px solid var(--cardborder);
   cursor: pointer;
   padding: 20px;
+  font: inherit;
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .pkmn-card:hover {
   background-color: var(--hoveraccent);
-  transform: translateY(-4px)
+  transform: translateY(-4px);
 }
 
 .pkmn-card:focus-visible {
@@ -22,7 +24,7 @@
   outline-offset: 2px;
 }
 
-.pkmn-card span{
+.pkmn-card span {
   text-transform: capitalize;
   font-size: 20px;
   font-weight: bold;

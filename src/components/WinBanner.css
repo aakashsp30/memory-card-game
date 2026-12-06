@@ -1,0 +1,27 @@
+.win-banner {
+  text-align: center;
+  background-color: var(--hoveraccent);
+  color: var(--cardborder);
+  border: 2px solid var(--cardborder);
+  padding: 1.5rem;
+}
+
+.win-banner p {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.play-again {
+  background-color: var(--cardborder);
+  color: var(--hoveraccent);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.play-again:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
